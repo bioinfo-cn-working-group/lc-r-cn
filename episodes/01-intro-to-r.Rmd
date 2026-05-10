@@ -18,6 +18,17 @@ exercises: 30
 - Subset and extract values from vectors.
 - Analyze vectors with missing data.
 
+- 在 R 中为对象赋值；
+- 学习如何命名对象；
+- 使用注释来解释脚本；
+- 在 R 中进行简单的算术运算；
+- 调用函数并调整参数来更改其默认选项；
+- 在哪里可以获得 R 函数和包的帮助；
+- 识别 R 中的不同数据类型；
+- 创建、检查和操作向量的内容；
+- 从向量中提取子集和值；
+- 分析含有缺失值的向量；
+
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
@@ -31,16 +42,27 @@ exercises: 30
 - How does R treat missing values?
 - How can we deal with missing values in R?
 
+- 什么是对象？
+- 什么是函数，以及我们如何向函数传递参数？
+- 如何为不同数据类型的变量初始赋值？
+- R 中有哪些不同的数据类型？
+- 如何创建向量？有哪些可用的数据类型？
+- 如何从向量中提取子集？
+- R 如何处理缺失值？
+- 我们如何在 R 中处理缺失值？
+
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 ```{r, include=FALSE}
 ```
 
 ## Creating objects in R
+## 在R中创建对象
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
 ## Objects vs. variables
+## 对象 vs. 变量
 
 What are known as `objects` in `R` are known as `variables` in many other
 programming languages. Depending on the context, `object` and `variable` can
@@ -48,42 +70,63 @@ have drastically different meanings. However, in this lesson, the two words
 are used synonymously. For more information see:
 [https://cran.r-project.org/doc/manuals/r-release/R-lang.html#Objects](https://cran.r-project.org/doc/manuals/r-release/R-lang.html#Objects)
 
+在`R`中被称为`对象`的东西在许多其他编程语言中被称为`变量`。根据上下文，`对象`和`变量`可以有截然不同的含义。然而，在本教程中，这两个词是同义词。更多信息请参见：[https://cran.r-project.org/doc/manuals/r-release/R-lang.html#Objects](https://cran.r-project.org/doc/manuals/r-release/R-lang.html#Objects)
+
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 
 We will start by typing a simple mathematical operation in the console:
 
+我们将从在控制台中输入一个简单的数学运算开始：
+
 ```{r, purl=FALSE}
 3 + 5
-7 * 2   # multiply 7 by 2
+7 * 2   # multiply 7 by 2 
+        # 7乘以2
 sqrt(36) # take the square root of 36
+          # 取36的平方根
 ```
 
 However, to do useful and interesting things, we need to assign *values* to
 *objects*. 
+
+然而，要做有用且有趣的事情，我们需要将*值*赋给*对象*。
 
 To create an object, we need to provide:
 - a name (e.g. 'first_number')
 - a value (e.g. '1')
 - the assignment operator ('\<-')
 
+创建一个对象，我们需要提供：
+- 名称（例如 'first_number'）
+- 值（例如 '1'）
+- 赋值运算符（'<-'）
+
 ```{r, purl=FALSE}
 time_minutes <- 5        # assign the number 5 to the object time_minutes
+                           # 将 数字--`5` 赋给 对象--`time_minutes`
 ```
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
 ## The assignment operator `<-`
+## 赋值运算符 `<-`
 
 `<-` is the assignment operator. It assigns values on the right to objects on
 the left. Here we are creating a symbol called `time_minutes` and assigning it
 the numeric value 5. Some R users would say "`time_minutes` *gets* 5."
 `time_minutes` is now a *numeric vector* with one element.
 
+`<-` 是赋值运算符。它将右边的值赋给左边的对象。在这里，我们创建了一个名为 `time_minutes` 的符号，并将数值 5 赋给它。一些 R 使用者会说“`time_minutes` *得到* 5。”`time_minutes` 现在是一个包含一个元素的 *数值向量*。
+
 The ‘=’ works too, but is most commonly used in passing arguments to functions 
 (more on functions later). There are shortcuts for the R assignment operator:
 - Windows shortcut: <KBD>Alt</KBD>\+<KBD>\-</KBD>
 - Mac shortcut: <KBD>Option</KBD>\+<KBD>\-</KBD>
+
+‘=’ 也可以使用，但其最常用于向函数传递参数（稍后会详细讲解函数）。R 赋值运算符有快捷方式：
+- Windows 快捷键：<KBD>Alt</KBD>\+<KBD>\-</KBD>
+- Mac 快捷键：<KBD>Option</KBD>\+<KBD>\-</KBD>
 
 :::::::::::::::::::::::::::::::::::::::::  
 
@@ -92,11 +135,16 @@ When you assign something to a symbol, nothing happens in the console, but in
 the Environment pane in the upper right, you will notice a new object,
 `time_minutes`.
 
+当你将某个值分配给一个符号时，控制台中不会有任何反应，但在右上角的环境窗格中，你会发现一个新对象--`time_minutes`。
+
 :::::::::::::::::::::::::::::::::::::::::  callout
 
 ## Tips on naming objects
+## 关于命名对象的技巧
 
 Here are some tips for naming objects in R:
+
+以下为 R 中对象命名的一些技巧：
 
 - **Do not use names of functions that already exist in R:** There are some
   fundamental functions in R (e.g., `if`, `else`, `for`, see the
@@ -104,25 +152,41 @@ Here are some tips for naming objects in R:
   for a complete list. In general, even if it's allowed, it's best to not use
   other function names (e.g., `c`, `T`, `mean`, `data`, `df`, `weights`). If in
   doubt, check the help to see if the name is already in use.
+
+- **不要使用R中已存在的函数名：** R中有一些基础函数（例如 `if`、`else`、`for`，完整列表请参见[保留字列表](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Reserved.html)）。通常，即使允许，也最好不要使用其他函数名（例如 `c`、`T`、`mean`、`data`、`df`、`weights`）。如果不确定，请查看帮助文档以确认该名称是否已被使用。
+
 - **R is case sensitive**: `age` is different from `Age` and `y` is different
   from `Y`.
+
+- **R区分大小写：** `age` 与 `Age` 不同，`y` 与 `Y` 也不同。
+
 - **No blank spaces or symbols other than underscores**: R users get around this
   in a couple of ways, either through capitalization (e.g. `myData`) or
   underscores (e.g. `my_data`). It's also best to avoid dots (`.`) within an
   object name as in `my.dataset`. There are many functions in R with dots in their
   names for historical reasons, but dots have a special meaning in R (for methods)
   and other programming languages.
+
+- **不要使用空格或除下划线外的符号：** R用户通常通过几种方式解决这个问题，要么使用大写字母（例如 `myData`），要么使用下划线（例如 `my_data`）。同样，也最好避免在对象名中使用点号（`.`），如 `my.dataset`。R中有许多函数名称中含有点号，这是出于历史原因，但在R中点号具有特殊含义（用于方法），在其他编程语言中也有特殊意义。
+
 - **Do not begin with numbers or symbols**: `2x` is not valid, but `x2` is.
+
+- **不要以数字或符号开头**：`2x` 是无效的，但 `x2` 是有效的。
+
 - **Be descriptive, but make your variable names short**: It's good practice to
   be descriptive with your variable names. If you're loading in a lot of data,
   choosing `myData` or `x` as a name may not be as helpful as, say, `ebookUsage`.
   Finally, keep your variable names short, since you will likely be typing them in
   frequently.
 
+- **变量名要具描述性，但保持简短**：对变量名使用具描述性的名称是好习惯。如果你要加载大量数据，选择 `myData` 或 `x` 作为名称可能不如 `ebookUsage` 有帮助。最后，保持变量名简短，因为你很可能会频繁输入它们。
+
+
 ::::::::::::::::::::::::::::::::::::::::: 
 
 
 ## Evaluating Expressions
+## 计算表达式
 
 If you now type `time_minutes` into the console, and press Enter on your keyboard, R will
 *evaluate* the expression. In this case, R will *print* the elements that are
@@ -131,25 +195,37 @@ element, but if you do this with a large dataset loaded into R, it will overload
 your console because it will print the entire thing. The `[1]` indicates that
 the number 5 is the first element of this vector.
 
+如果你现在在控制台中输入 `time_minutes`，然后按下键盘上的回车键，R 会*计算*这个表达式。在这种情况下，R 会*打印*分配给 `time_minutes` 的元素（数字 5）。由于 y 只有一个元素，我们可以很容易地做到，但如果你在 R 中赋予该对象一个较大数据集时，这样操作，它会让你的控制台超载，因为它会打印整个数据集。`[1]` 表示数字 5 是这个向量的第一个元素。
+
 When assigning a value to an object, R does not print anything to the console. You
 can force R to print the value by using parentheses or by typing
 the object name:
 
+在给对象赋值时，R 不会在控制台打印任何内容。你可以通过使用括号或输入对象名称来强制 R 打印该值：
+
 ```{r, purl=FALSE}
 time_minutes <- 5    # doesn't print anything
+                      #  不会打印任何内容
 (time_minutes <- 5)  # putting parenthesis around the call prints the value of y
+                      # 在调用周围加上圆括号会打印 y(对象) 的值
 time_minutes         # so does typing the name of the object
+                      # 输入入对象的名称也可以打印出对应对象的值
 print(time_minutes)  # so does using the print() function.
+                      # 使用 print() 函数也是如此
 ```
 
 Now that R has `time_minutes` in memory, we can do arithmetic with it. For
 instance, we may want to convert it into seconds (60 seconds in 1 minute):
+
+现在 R 已经在内存中有了 `time_minutes`，我们可以对它进行算术运算。例如，我们可能想将其转换为秒（1 分钟有 60 秒）:
 
 ```{r, purl=FALSE}
 60 * time_minutes
 ```
 
 We can also change an object's value by assigning it a new one:
+
+我们也可以通过给对象赋一个新值来改变它的值：
 
 ```{r, purl=FALSE}
 time_minutes <- 10
@@ -160,11 +236,15 @@ This overwrites the previous value without prompting you, so be careful! Also,
 assigning a value to one object does not change the values of other objects  For
 example, let's store the time in seconds in a new object, `time_seconds`:
 
+这会在不提示你的情况下覆盖之前的值，所以要小心！此外，将一个值赋给一个对象不会改变其他对象的值。例如，让我们在一个新对象 `time_seconds` 中存储以秒为单位的时间：
+
 ```{r, purl=FALSE}
 time_seconds <- 60 * time_minutes
 ```
 
 Then change `time_minutes` to 30:
+
+随后改变`time_minutes`为30：
 
 ```{r, purl=FALSE}
 time_minutes <- 30
@@ -173,18 +253,23 @@ time_minutes <- 30
 :::::::::::::::::::::::::::::::::::::::  challenge
 
 ## Exercise
+## 练习
 
 What do you think is the current content of the object `time_seconds`? 600 or
 1800?
 
+你认为对象 `time_seconds` 当前的内容是什么？600 还是 1800？
+
 :::::::::::::::  solution
 
 ## Solution
+## 答案
 
 The value of `time_seconds` is still 600 because you have not
 re-run the line `time_seconds <- 60 * time_minutes` since
 changing the value of `time_minutes`.
 
+`time_seconds`的值依旧时600，因为你在该百年`time_seconds`的值后，没有再次运行`time_seconds <- 60 * time_minutes`
 
 
 :::::::::::::::::::::::::
@@ -193,32 +278,45 @@ changing the value of `time_minutes`.
 
 
 ## Removing objects from the environment
+## 从环境中移除对象
 
 To remove an object from your R environment, use the `rm()` function. Remove
 multiple objects with `rm(list = c("add", "objects", "here))`, adding the
 objects in `c()` using quotation marks. 
 
+使用`rm()`函数移除你R环境中的对象。使用 `rm(list = c("add", "objects", "here"))` 删除多个对象，将要删除的对象在 `c()` 中添加，并使用引号。
+
 To remove all objects, use `rm(list = ls())` or click the broom icon in the 
 Environment Pane, next to "Import Dataset."
+
+要删除所有对象，请使用 `rm(list = ls())` 或单击环境窗格中“导入数据集”旁边的扫帚图标。
 
 ```{r, purl=FALSE, eval=FALSE}
 x <- 5
 y <- 10
 z <- 15
 rm(x)  # remove x
+        # 移除 x 
 rm(list =c("y", "z"))  # remove y and z
+                        # 移除y和z
 rm(list = ls())  # remove all objects
+                  # 移除所有对象
 ```
 
 :::::::::::::::::::::::::::::::::::::::  callout
 
 ## Tip: Use whitespace for readability
+## 提示：使用空格以提高可读性
 
 The white spaces surrounding the assignment operator `<-` are unnecessary. 
 However, including them does make your code easier to read. There are several 
 style guides you can follow, and choosing one is up to you, but consistency is key!
 
+赋值运算符 `<-` 两侧的空白是不必需的。然而，保留这些空白可以使你的代码更易读。有几种风格指南可供遵循，选择哪一种取决于你自己，但保持一致性是关键！
+
 A style guide we recommend is the [Tidyverse style guide](https://style.tidyverse.org/).
+
+推荐的格式指南是 [Tidyverse 格式指南](https://style.tidyverse.org/)。
 
 :::::::::::::::::::::::::::::::::::::::  
 
@@ -226,14 +324,20 @@ A style guide we recommend is the [Tidyverse style guide](https://style.tidyvers
 :::::::::::::::::::::::::::::::::::::::  challenge
 
 ## Exercise
+## 练习
 
 Create two variables `my_length` and `my_width` and assign them any numeric values you want.
 Create a third variable `my_area` and give it a value based on the the multiplication of `my_length` and `my_width`.
 Show that changing the values of either `my_length` and `my_width` does not affect the value of `my_area`.
 
+创建两个变量`my_length`和`my_width`，同时赋予它们任意数值。
+创建第三个变量 `my_area`，并将其值设为 `my_length` 和 `my_width` 的乘积。
+展示修改 `my_length` 或 `my_width` 的值不影响 `my_area` 的值。
+
 :::::::::::::::  solution
 
 ## Solution
+## 答案
 
 ```{r}
 my_length <- 2.5
@@ -241,9 +345,13 @@ my_width <- 3.2
 my_area <- my_length * my_width
 area
 # change the values of my_length and my_width
+# 改变my_length和my_width的值
+
 my_length <- 7.0
 my_width <- 6.5
 # the value of my_area isn't changed
+# my_area的值没有变化
+
 my_area
 ```
 
@@ -253,6 +361,7 @@ my_area
 
 
 ## Comments
+## 注释
 
 All programming languages allow the programmer to include comments in their
 code. To do this in R we use the `#` character. Anything to the right of the `#`
@@ -260,16 +369,23 @@ sign and up to the end of the line is treated as a comment and will not be
 evaluated by R. You can start lines with comments or include them after any code
 on the line.
 
+所有编程语言都允许程序员在代码中加入注释。在 R 中，我们使用 `#` 字符来进行注释。`#` 符号右侧直到行末的所有内容都被视为注释，R 不会对其进行执行。你可以在行首添加注释，也可以在代码后的任意位置添加注释。
+
 Comments are essential to helping you remember what your code does, and
 explaining it to others. Commenting code, along with documenting how data is
 collected and explaining what each variable represents, is essential to
 reproducible research. See the Software Carpentry lesson on [R for Reproducible
 Scientific Analysis](https://swcarpentry.github.io/r-novice-gapminder/).
 
+注释对于帮助你记住代码的功能以及向他人解释代码非常重要。为代码添加注释，以及记录数据的收集方式并解释每个变量代表的内容，对于可重复的研究至关重要。请参阅 Software Carpentry 关于[可重复科学分析的 R](https://swcarpentry.github.io/r-novice-gapminder/)的课程。
+
 ```{r}
 time_minutes <- 5    # time in minutes
+                      # 时间（分）
 time_seconds <- 60 * time_minutes	# convert to seconds
+                                  # 转化为秒
 time_seconds				# print time in seconds
+                    # 打印时间（秒）
 ```
 
 RStudio makes it easy to comment or uncomment a paragraph: after selecting the
@@ -279,14 +395,18 @@ out one line, you can put the cursor at any location of that line (i.e. no need
 to select the whole line), then press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> +
 <kbd>C</kbd>.
 
+RStudio 使注释或取消注释段落变得很容易：选中你想要注释的行后，同时按下键盘上的 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd>。如果你只想注释一行，可以将光标放在该行的任意位置（即无需选中整行），然后按 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd>。
 
 ## Functions and their arguments
+## 函数及其参数
 
 R is a "functional programming language," meaning it contains a number of
 *functions* you use to do something with your data. Functions are "canned
 scripts" that automate more complicated sets of commands. Many functions are
 predefined, or can be made available by importing R *packages* as we saw in the
 "Before We Start" lesson.
+
+R 是一种“函数式编程语言”，意味着它包含许多用于处理数据的*函数*。函数是自动化更复杂命令集的“预制脚本”。许多函数是预定义的，或者可以通过导入 R *软件包* 来使用，正如我们在“开始之前”课程中看到的那样。
 
 *Call* a function on a variable by entering the function into the console,
 followed by parentheses and the variables. A function usually gets one or more
@@ -295,6 +415,8 @@ you can type in `sum(3, 4)`. In this case, the arguments must be a number, and
 the return value (the output) is the sum of those numbers. An example of a
 function call is:
 
+*调用*一个变量的函数，可以在控制台输入函数名，后跟括号和变量。函数通常会接收一个或多个称为*参数*的输入。例如，如果你想求3和4的和，你可以输入`sum(3, 4)`。在这种情况下，参数必须是数字，返回值（输出）是这些数字的和。函数调用的一个示例如下：
+
 ```{r, eval=FALSE, purl=FALSE}
 sum(3, 4)
 ```
@@ -302,39 +424,56 @@ sum(3, 4)
 The function `is.function()` will check if an argument is a function in R. If it
 is a function, it will print `TRUE` to the console.
 
+函数 `is.function()` 将检查一个参数是否是 R 中的函数。如果它是一个函数，它将在控制台打印 `TRUE`。
+
 Functions can be nested within each other. For example, `sqrt()` takes the
 square root of the number provided in the function call. Therefore you can run
 `sum(sqrt(9), 4)` to take the sum of the square root of 9 and add it to 4.
+
+函数可以相互嵌套。例如，`sqrt()` 会对函数调用中提供的数字求平方根。因此，你可以运行 `sum(sqrt(9), 4)` 来将 9 的平方根与 4 相加。
 
 Typing a question mark before a function will pull the help page up in the
 Files, Plots, Packages, and Help pane in the lower right. Type `?sum` to view the help page for the
 `sum` function. You can also call `help(sum)`. This will provide the description
 of the function, how it is to be used, and the arguments.
 
+在函数前输入问号将会在右下角的文件、绘图、包和帮助窗格中调出帮助页面。输入 `?sum` 可以查看 `sum` 函数的帮助页面。你也可以调用 `help(sum)`。这将提供函数的解释--使用方法以及参数信息。
+
 In the case of `sum()`, the ellipses `. . .` represent an unlimited number of
 numeric elements.
 
+在 `sum()` 的情况下，省略号 `. . .` 表示无限数量的数值元素。
+
 ```{r, eval=FALSE, purl=FALSE}
 is.function(sum)        # check to see if sum() is a function
+                        # 检查sum()是否为一个函数
 sum(3, 4, 5, 6, 7)      # sum takes an unlimited number (. . .) of numeric elements
+                        # sum 接受无限数量（...）的数字元素
 ```
 
 <br>
 
 ### Arguments
+### 参数
 
 Some functions take arguments which may either be specified by the user, or, if
 left out, take on a *default* value. However, if you want something specific,
 you can specify a value of your choice which will be used instead of the
 default. This is called *passing* an argument to the function.
 
+有些函数接受的参数可以由用户指定，或者如果省略，则会采用*默认*值。然而，如果你想要特定的值，你可以指定自己选择的值，该值将被用来代替默认值。这被称为参数*传递*给函数。
+
 For example, `sum()` takes the argument option `na.rm`. If you check the help
 page for sum (call `?sum`), you can see that `na.rm` requires a logical
 (`TRUE/FALSE`) value specifying whether `NA` values (missing data) should be
 removed when the argument is evaluated.
 
+例如，`sum()` 接受参数选项 `na.rm`。如果你查看 sum 的帮助页面（调用 `?sum`），你可以看到 `na.rm` 需要一个逻辑值（`TRUE/FALSE`），用于指定在评估参数时是否应移除 `NA` 值（缺失数据）。
+
 By default, `na.rm` is set to `FALSE`, so evaluating a sum with missing
 values will return `NA`:
+
+默认情况下，`na.rm` 设置为 `FALSE`，因此在存在缺失值的情况下计算总和将返回 `NA`：
 
 ```{r, eval=TRUE, purl=FALSE}
 sum(3, 4, NA)                # 
@@ -343,7 +482,11 @@ sum(3, 4, NA)                #
 Even though we do not see the argument here, it is operating in the background,
 as the `NA` value remains. 3 + 4 + `NA` is `NA`.
 
+尽管我们在这里看不到该参数，它仍在后台运行，因为 `NA` 值依旧保留。3 + 4 + `NA` 就是 `NA`。
+
 But setting the argument `na.rm` to `TRUE` will remove the `NA`:
+
+但是将参数 `na.rm` 设置为 `TRUE` 将会移除 `NA`：
 
 ```{r, eval=TRUE, purl=FALSE}
 sum(3, 4, NA, na.rm = TRUE)
@@ -355,15 +498,21 @@ Arguments can be anything, not only `TRUE` or `FALSE`, but also other objects.
 Exactly what each argument means differs per function, and must be looked up in
 the documentation.
 
+理解函数所接受的不同参数、可以添加到这些函数的值以及默认参数非常重要。参数可以是任何类型，不仅仅是 `TRUE` 或 `FALSE`，也可以是其他对象。每个参数的具体含义因函数而异，必须在文档中查阅。
+
 It's good practice to put the non-optional arguments first in your function
 call, and to specify the names of all optional arguments.  If you don't, someone
 reading your code might have to look up the definition of a function with
 unfamiliar arguments to understand what you're doing.
 
+在函数调用中，先放置必要参数，并指定所有可选参数的名称，这是一种良好的做法。如果不这样做，阅读你代码的人可能需要查阅具有不熟悉参数的函数定义才能理解你在做什么。
 
 ## Getting help
+## 获取帮助
 
 You can check the current version of R by running:
+
+你可以通过运行以下命令来检查 R 的当前版本：
 
 ```{r}
 sessionInfo()
@@ -390,9 +539,12 @@ loaded via a namespace (and not attached):
 <br>
 
 ### **Using the ? for Help files**
+### **使用 ? 获取帮助文件**
 
 R provide help files for functions. The general syntax to search for help 
 on any function is the ? or help() command:
+
+R 为函数提供帮助文件。搜索任何函数帮助的一般语法是使用 ? 或 help() 命令：
 
 ```{r}
 ?function_name
@@ -401,13 +553,19 @@ help(function_name)
 
 For example, take a look at the ?summary() function.
 
+例如，查看 ?summary() 函数。
+
 ```{r}
 ?summary()
 ```
 
 This will load up a Help page on the bottom right panel in RStudio.
 
+这将在 RStudio 的右下角面板中加载帮助页面。
+
 Each help page is broken down into sections:
+
+每个帮助页面都分为几个部分：
 
 - **Description**: An extended description of what the function does.
 - **Usage**: The arguments of the function and their default values (which can be changed).
@@ -417,7 +575,17 @@ Each help page is broken down into sections:
 - **See Also**: Any related functions you might find useful.
 - **Examples**: Some examples for how to use the function.
 
+- **描述**：函数功能的详细说明。
+- **用法**：函数的参数及其默认值（可以更改）。
+- **参数**：对每个参数期望的数据类型的说明。
+- **详细信息**：需要注意的任何重要细节。
+- **返回值**：函数返回的数据。
+- **参见**：可能有用的相关函数。
+- **示例**：函数使用的一些示例。
+
 You can also call out the Help file for `special operators`.
+
+你也可以调用`特殊运算符`的帮助文件。
 
 ```{r}
 ?"<-"
@@ -427,16 +595,20 @@ You can also call out the Help file for `special operators`.
 :::::::::::::::::::::::::::::::::::::::: callout
 
 ## Tip: Use TAB to see a list of arguments
+## 提示：使用 TAB 查看参数列表
 
 After typing out a function, you can call out a list of available arguments 
 for that particular function by pressing the <kbd>TAB<kbd> key within the function 
 brackets.
+
+在键入完一个函数后，你可以通过在函数括号内按 <kbd>TAB<kbd> 键来调用该特定函数的可用参数列表。
 
 :::::::::::::::::::::::::::::::::::::::: 
 
 :::::::::::::::::::::::::::::::::::::::: callout
 
 ### Tip: Package vignettes
+### 提示：包概览
 
 Many packages come with “vignettes”--these are tutorials and extended 
 documentation. Without any arguments, vignette() will list all vignettes 
@@ -444,19 +616,26 @@ for all installed packages; vignette(package="package-name") will list all
 available vignettes for package-name, and vignette("vignette-name") will 
 open the specified vignette.
 
+许多软件包都附带“概览文档”——这些是教程和扩展文档。如果不带任何参数，vignette() 将列出所有已安装软件包的所有概览文档；vignette(package="package-name") 将列出 package-name 的所有可用概览文档，而 vignette("vignette-name") 将打开指定的概览文档。
+
 :::::::::::::::::::::::::::::::::::::::: 
 
 <br>
 
 ### **Using the ?? for a fuzzy search**
+### **使用 ?? 进行模糊搜索**
 
 If you’re not sure what package a function is in or how it’s specifically spelled, you can do a fuzzy search. 
+
+如果你不确定一个函数属于哪个包或它的具体拼写，你可以进行模糊搜索。
 
 ```{r}
 ??function_name
 ```
 
 A fuzzy search is when you search for an approximate string match. For example, you may want to look for a function that performs the chi-squared test:
+
+模糊搜索是指搜索近似字符串匹配。例如，你可能想查找执行卡方检验的函数：
 
 ```{r}
 ??chisquare
@@ -465,18 +644,26 @@ A fuzzy search is when you search for an approximate string match. For example, 
 :::::::::::::::::::::::::::::::::::::::  discussion
 
 ## Discussion
+## 讨论
 
 Type in `?round` at the console and then look at the output in the Help pane.
 What other functions exist that are similar to `round`?
 How do you use the `digits` parameter in the round function?
+
+在控制台输入 `?round`，然后查看帮助面板中的输出。
+还有哪些函数与 `round` 类似？
+在 round 函数中如何使用 `digits` 参数？
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 
 
 ## Other ways to get help
+## 其它获取帮助的渠道
 
 As mentioned above, you can use a question mark `?` to know more about a function (for example, typing `?round`). However, there are several other ways that people often get help when they are stuck with their R code.
+
+如上所述，你可以使用问号 `?` 来了解更多关于某个函数的信息（例如，输入 `?round`）。然而，当人们遇到 R 代码问题时，还有其他几种常用的寻求帮助的方法。
 
 * Search the internet: paste the last line of your error message or “R” and a short description of what you want to do into your favourite search engine and you will usually find several examples where other people have encountered the same problem and came looking for help.
   * Stack Overflow can be particularly helpful for this: answers to questions are presented as a ranked thread ordered according to how useful other users found them to be. You can search using the `[r]` tag. 
@@ -484,43 +671,82 @@ As mentioned above, you can use a question mark `?` to know more about a functio
 * Ask somebody “in the real world”. If you have a colleague or friend with more expertise in R than you have, show them the problem you are having and ask them for help.
 * Sometimes, the act of articulating your question can help you to identify what is going wrong. This is known as [“rubber duck debugging”](https://en.wikipedia.org/wiki/Rubber_duck_debugging) among programmers.
 
+* 在互联网上搜索：将错误信息的最后一行或“R”以及你想要执行的操作的简短描述粘贴到你喜欢的搜索引擎中，通常可以找到其他人遇到相同问题并寻求帮助的案例。
+  * Stack Overflow 十分有用：问题的答案以线程形式展示，并根据其他用户认为其有用的程度进行排序。你可以使用 `[r]` 标签进行搜索。
+  * **注意**：复制和粘贴别人写的代码存在风险，除非你完全理解它的作用！
+* 向现实中的人寻求帮助。如果你有比你更精通 R 的同事或朋友，可以向他们展示你遇到的问题并请教。
+* 有时，将你的问题清楚地表达出来本身就能帮助你发现问题所在。这在程序员中被称为[“橡皮鸭调试”](https://en.wikipedia.org/wiki/Rubber_duck_debugging)。
+
 ### Generative AI
+### 生成式AI
 
 ::::::::::::::::::::::::::::: instructor
 
 ### Choose how to teach this section
+### 选择如何教授本节
+
 The section on generative AI is intended to be concise but Instructors may choose to devote more time to the topic in a workshop.
 Depending on your own level of experience and comfort with talking about and using these tools, you could choose to do any of the following:
+
+关于生成式AI的章节旨在简明扼要，但讲师可以选择在工作坊中花更多时间讨论此主题。根据你自身在使用和讨论这些工具方面的经验和熟练程度，你可以选择采用以下任何一种方式：
 
 * Explain how large language models work and are trained, and/or the difference between generative AI, other forms of AI that currently exist, and the limits of what LLMs can do (e.g., they can't "reason").
 * Demonstrate how you recommend that learners use generative AI.
 * Discuss the ethical concerns listed below, as well as others that you are aware of, to help learners make an informed choice about whether or not to use generative AI tools.
 
+* 解释大型语言模型如何工作及其训练过程，和/或生成式AI与目前存在的其他形式AI之间的区别，以及大型语言模型的能力限制（例如，它们不能“推理”）。
+* 展示你推荐学习者如何使用生成式AI。
+* 讨论下面列出的伦理问题，以及你所了解的其他问题，以帮助学习者明智地选择是否使用生成式人工智能工具。
+
 This is a fast-moving technology. 
 If you are preparing to teach this section and you feel it has become outdated, please open an issue on the lesson repository to let the Maintainers know and/or a pull request to suggest updates and improvements.
+
+这是一个发展迅速的技术。
+如果你正在准备教授本部分内容，并且觉得其已经过时，请在课程仓库中提出一个问题，以告知维护者，或提交一个拉取请求以建议更新和改进。
 
 ::::::::::::::::::::::::::::::::::::::::
 
 It is increasingly common for people to use _generative AI_ chatbots such as ChatGPT to get help while coding.
 You will probably receive some useful guidance by presenting your error message to the chatbot and asking it what went wrong.
 
+人们在编程时，更加频繁使用生成式AI聊天机器人(例如，ChatGPT)寻求帮助。通过向聊天机器人展示错误信息并询问问题出在哪里，你可能会获得一些有用的指导。
+
 However, the way this help is provided by the chatbot is different.
 Answers on Stack Overflow have (probably) been given by a human as a direct response to the question asked.
 But generative AI chatbots, which are based on advanced statistical models called Large Language Models (or LLMs), respond by generating the _most likely_ sequence of text that would follow the prompt they are given.
+
+然而，聊天机器人提供这种帮助的方式是不同的。Stack Overflow 上的答案（可能）是由人类直接针对所提问题给出的回应。但基于被称为大型语言模型（LLM）的先进统计模型的生成式AI聊天机器人，则通过生成最有可能跟随所给提示的文本序列来进行回应。
 
 While responses from generative AI tools can often be helpful, they are not always reliable. 
 These tools sometimes generate plausible but incorrect or misleading information, so (just as with an answer found on the internet) it is essential to verify their accuracy.
 You need the knowledge and skills to be able to understand these responses, to judge whether or not they are accurate, and to fix any errors in the code it offers you.
 
+尽管生成式人工智能工具的回应通常可能有帮助，但它们并非总是可靠的。这些工具有时会生成看似合理但实际上不正确或具有误导性的信息，因此（正如使用互联网上的答案一样）核实其准确性至关重要。你需要具备相应的知识和技能，才能理解这些回应，判断其是否准确，并修正其提供的代码中的任何错误。
+
 In addition to asking for help, programmers can use generative AI tools to generate code from scratch; extend, improve and reorganize existing code; translate code between programming languages; figure out what terms to use in a search of the internet; and more.
 However, there are drawbacks that you should be aware of.
 
+除了寻求帮助之外，程序员还可以使用生成式人工智能工具从零生成代码；扩展、改进和重组现有代码；在不同编程语言之间翻译代码；确定在互联网搜索中应使用的术语；以及更多用途。然而，你应当注意其中存在的缺点。
+
 The models used by these tools have been "trained" on very large volumes of data, much of it taken from the internet, and the responses they produce reflect that training data, and may recapitulate its inaccuracies or biases.
+
+这些工具使用的模型已经在非常大量的数据上“训练”，其中大部分数据来自互联网，它们生成的回应反映了这些训练数据，并可能重复其中的不准确性或偏见。
+
 The environmental costs (energy and water use) of LLMs are a lot higher than other technologies, both during development (known as training) and when an individual user uses one (also called inference). For more information see the [AI Environmental Impact Primer](https://huggingface.co/blog/sasha/ai-environment-primer) developed by researchers at HuggingFace, an AI hosting platform. 
+
+大型语言模型的环境成本（能源和水资源使用）远高于其他技术，无论是在开发过程中（即所谓的训练）还是个人用户使用时（也称为推理）。更多信息可参见由人工智能托管平台 HuggingFace 的研究人员开发的[AI Environmental Impact Primer](https://huggingface.co/blog/sasha/ai-environment-primer)。
+
 Concerns also exist about the way the data for this training was obtained, with questions raised about whether the people developing the LLMs had permission to use it.
+
+人们也对训练数据的获取方式表示担忧，质疑开发大型语言模型的人员是否获得了使用数据的许可。
+
 Other ethical concerns have also been raised, such as reports that workers were exploited during the training process.
 
+其他伦理问题也被提出，例如有报道表明训练过程中曾存在对工作人员的剥削。
+
 **We recommend that you avoid getting help from generative AI during the workshop** for several reasons:
+
+**我们建议你在研讨会期间避免寻求生成式人工智能的帮助**，原因如下：
 
 1. For most problems you will encounter at this stage, help and answers can be found among the first results returned by searching the internet.
 2. The foundational knowledge and skills you will learn in this lesson by writing and fixing your own programs  are essential to be able to evaluate the correctness and safety of any code you receive from online help or a generative AI chatbot. 
@@ -528,10 +754,15 @@ Other ethical concerns have also been raised, such as reports that workers were 
 3. As you start out with programming, the mistakes you make will be the kinds that have also been made -- and overcome! -- by everybody else who learned to program before you. 
   Since these mistakes and the questions you are likely to have at this stage are common, they are also better represented than other, more specialized problems and tasks in the data that was used to train generative AI tools.
   This means that a generative AI chatbot is _more likely to produce accurate responses_ to questions that novices ask, which could give you a false impression of how reliable they will be when you are ready to do things that are more advanced.
-  
+
+1. 对于你在此阶段遇到的大多数问题，可以在通过互联网搜索返回的前几个结果中找到帮助和答案。 
+2. 本课中通过编写和修复自己的程序所学的基础知识和技能，对于评估你从在线帮助或生成式人工智能聊天机器人获得的任何代码的正确性和安全性至关重要。如果你将来选择使用这些工具，通过自主学习和练习这些基础知识所获得的专业技能将有助于你更有效地使用它们。
+3. 当你刚开始学习编程时，你犯的错误将是那些以前学过编程的人也曾犯过并且**克服过**的错误。
+由于这些错误以及你在这个阶段可能有的问题都很常见，它们在用于训练生成式人工智能工具的数据中比其他更专业的问题和任务得到了更好的体现。
+这意味着，生成式人工智能聊天机器人 _更有可能对初学者提出的问题给出准确的回答_，这可能会让你产生错误的印象，以为它在你准备做更高级的事情时也同样可靠。
 
 ## Vectors and data types
-
+## 向量和数据类型
 ```{r, echo=FALSE, purl=TRUE}
 ### Vectors and data types
 ```
@@ -543,12 +774,18 @@ type. The type of a vector determines what kind of analysis you can do on it.
 For example, you can perform mathematical operations on `numeric` objects, but
 not on `character` objects.
 
+向量是 R 中最常见且最基本的数据类型，几乎可以说是 R 的主力。向量是由相同*类型*的元素组成的序列。向量只能包含“同质”数据——换句话说，所有数据必须属于同一类型。向量的类型决定了你可以对其进行何种分析。例如，你可以对 `numeric` 对象执行数学运算，但不能对 `character` 对象进行数学运算。
+
 We can assign a series of values to a vector using the `c()` function. `c()`
 stands for combine. If you read the help files for `c()` by calling `help(c)`,
 you can see that it takes an unlimited `. . .` number of arguments.
 
+我们可以使用 `c()` 函数将一系列值赋给向量。`c()` 代表合并。如果你通过调用 `help(c)` 阅读 `c()` 的帮助文件，你会看到它可以接受无限数量的 `. . .` 参数。
+
 For example we can create a vector of checkouts for a collection of books and
 assign it to a new object `checkouts`:
+
+例如，我们可以为一组书籍创建一个借阅向量，并将其分配给一个新对象 `checkouts`：
 
 ```{r, purl=FALSE}
 checkouts <- c(25, 15, 18)
@@ -558,6 +795,8 @@ checkouts
 A vector can also contain characters. For example, we can have
 a vector of the book titles (`title`) and authors (`author`):
 
+向量也可以包含字符。例如，我们可以有一个包含书名（`title`）和作者（`author`）的向量：
+
 ```{r, purl=FALSE}
 title <- c("Macbeth","Dracula","1984")
 ```
@@ -565,28 +804,39 @@ title <- c("Macbeth","Dracula","1984")
 :::::::::::::::::::::::::::::::::::::::: callout
 
 ## Tip: Using quotes
+## 提示：使用引号
 
 The quotes around "Macbeth", etc. are essential here. Without the quotes R will
 assume there are objects called `Macbeth` and `Dracula` in the environment. As
 these objects don't yet exist in R's memory, there will be an error message.
+
+这里引号的使用对于 “Macbeth”等是必不可少的。如果没有引号，R 会假定环境中存在名为 `Macbeth` 和 `Dracula` 的对象。由于这些对象在 R 的内存中尚不存在，因此会出现错误信息。
 
 ::::::::::::::::::::::::::::::::::::::::
 
 <br>
 
 ### **Inspecting a vector**
+### **检查向量**
 
 There are many functions that allow you to inspect the content of a vector.
 
+有许多函数可以让你检查向量的内容。
+
 For instance, `length()` tells you how many elements are in a particular vector:
+
+例如，`length()` 可以告诉你特定向量中有多少个元素：
 
 ```{r, purl=FALSE}
 length(checkouts)  # print the number of values in the checkouts vector
+                    # 打印 checkouts 向量中的值的数量
 ```
 
 An important feature of a vector, is that all of the elements are the same type
 of data. The function `class()` indicates the class (the type of element) of an
 object:
+
+向量的一个重要特征是所有元素的数据类型相同。函数 `class()` 用于指示对象的类别（元素的类型）：
 
 ```{r, purl=FALSE}
 class(checkouts)
@@ -598,6 +848,8 @@ can call `str()` on an R object to compactly display information about it,
 including the data type, the number of elements, and a printout of the first few
 elements.
 
+在控制台中输入 `?str` 以查看 `str` 函数的描述。你可以在一个 R 对象上调用 `str()` 来紧凑地显示其信息，包括数据类型、元素数量以及前几个元素的打印输出。
+
 ```{r, purl=FALSE}
 str(checkouts)
 str(title)
@@ -605,19 +857,26 @@ str(title)
 
 You can use the `c()` function to add other elements to your vector:
 
+你可以使用 `c()` 函数向你的向量添加其他元素：
+
 ```{r, purl=FALSE}
 author <- "Stoker"
 author <- c(author, "Orwell") # add to the end of the vector
-author <- c("Shakespeare", author)
+                              # 添加到向量的末尾
+author <- c("Shakespeare", author) # 添加到向量的起始位置前
 author
 ```
 
 :::::::::::::::::::::::::::::::::::::::: callout
 
 ## Reminder
+## 提醒
 
 To know what a function does, type `?function_name` into the console. 
 For example, you can type `?str` to read the description for the `str()` function.
+
+要了解一个函数的作用，请在控制台输入 `?function_name`。
+例如，你可以输入 `?str` 来阅读 `str()` 函数的说明。
 
 ::::::::::::::::::::::::::::::::::::::::
 
@@ -627,17 +886,24 @@ In the first line, we create a character vector `author` with a single value
 result back into `author`. Then we add the value `"Shakespeare"` to the
 beginning, again saving the result back into `author`.
 
+在第一行中，我们创建了一个字符向量 `author`，其中包含单个值 `"Stoker"`。在第二行中，我们向其中添加值 `"Orwell"`，并将结果保存回 `author`。然后我们将值 `"Shakespeare"` 添加到开头，再次将结果保存回 `author`。
+
 We can do this over and over again to grow a vector, or assemble a dataset.
 As we program, this may be useful to add results that we are collecting or
 calculating.
+
+我们可以反复进行此操作以增长向量，或组装数据集。在编程过程中，这可能有助于添加我们正在收集或计算的结果。
 
 Vectors are one of the many **data structures** that R uses. Other important
 ones are lists (`list`), matrices (`matrix`), data frames (`data.frame`),
 factors (`factor`) and arrays (`array`).
 
+向量是 R 使用的众多**数据结构**之一。其他重要的数据结构包括列表（`list`）、矩阵（`matrix`）、数据框（`data.frame`）、因子（`factor`）和数组（`array`）。
+
 :::::::::::::::::::::::::::::::::::::::: callout
 
 ## Atomic vectors
+## 原子向量
 
 An **atomic vector** is the simplest R **data type** and is a linear vector of a
 single type. Above, we saw 2 of the 6 main **atomic vector** types  that R uses:
@@ -645,14 +911,23 @@ single type. Above, we saw 2 of the 6 main **atomic vector** types  that R uses:
 blocks that all R objects are built from. The other 4 **atomic vector** types
 are:
 
+一个**原子向量**是最简单的 R **数据类型**，它是单一类型的线性向量。上述内容中，我们看到了 R 使用的六种主要**原子向量**类型中的两种：`"character"` 和 `"numeric"`（或 `"double"`）。它们是构建所有 R 对象的基本构件。其他四种**原子向量**类型为：
+
 - `"logical"` for `TRUE` and `FALSE` (the boolean data type)
 - `"integer"` for integer numbers (e.g., `2L`, the `L` indicates to R that it's an integer)
 - `"complex"` to represent complex numbers with real and imaginary parts (e.g.,
   `1 + 4i`) and that's all we're going to say about them
 - `"raw"` for bitstreams that we won't discuss further
 
+- `"logical"` 表示 `TRUE` 和 `FALSE`（布尔数据类型）
+- `"integer"` 表示整数（例如 `2L`，`L` 表示这是一个整数）
+- `"complex"` 用于表示具有实部和虚部的复数（例如 `1 + 4i`），关于它们我们暂且先讲到这里
+- `"raw"` 表示比特流，我们将不再进一步讨论
+
 You can check the type of your vector using the `typeof()` function and
 inputting your vector as the argument.
+
+你可以使用 `typeof()` 函数并将你的向量作为参数输入来检查向量的类型。
 
 ::::::::::::::::::::::::::::::::::::::::
 
@@ -660,22 +935,29 @@ inputting your vector as the argument.
 :::::::::::::::::::::::::::::::::::::::  challenge
 
 ## Exercise
+## 练习
 
 We've seen that atomic vectors can be of type character, numeric (or double),
 integer, and logical. But what happens if we try to mix these types in a
 single vector?
 
+我们已经看到，原子向量可以是字符型、数值型（或双精度型）、整数型和逻辑型。但如果我们尝试在单个向量中混合这些类型，会发生什么情况呢？
+
 :::::::::::::::  solution
 
 ## Solution
+# 解决
 
 R implicitly converts them to all be the same type.
 
+R 会直接将它们全部转换为相同的类型。
 
 :::::::::::::::::::::::::
 
 What will happen in each of these examples? (hint: use `typeof()`
 to check the data type of your objects):
+
+在每个示例中会发生什么？（提示：使用 `typeof()` 来检查对象的数据类型）:
 
 ```{r, results="hide"}
 num_char <- c(1, 2, 3, "a")
@@ -686,19 +968,25 @@ tricky <- c(1, 2, 3, "4")
 
 Why do you think it happens?
 
+你认为为什么会发生这件事？
+
 :::::::::::::::  solution
 
 ## Solution
+## 答案
 
 Vectors can be of only one data type. R tries to
 convert (coerce) the content of this vector to find a "common
 denominator" that doesn't lose any information.
 
+向量只能具有一种数据类型。R 会尝试将该向量的内容进行转换（强制转换），以找到一个不会丢失任何信息的“共享数据类型”。
 
 :::::::::::::::::::::::::
 
 How many values in `combined_logical` are `"TRUE"` (as a character) in the
 following example:
+
+在以下示例中，`combined_logical` 中有多少值是以字符形式表示的 "TRUE" ：
 
 ```{r, results="hide"}
 num_logical <- c(1, 2, 3, TRUE)
@@ -711,6 +999,7 @@ combined_logical <- c(num_logical, char_logical)
 :::::::::::::::  solution
 
 ## Solution
+## 答案
 
 Only one. There is no memory of past data types, and the coercion
 happens the
@@ -719,6 +1008,7 @@ first time the vector is evaluated. Therefore, the `TRUE` in
 gets converted into a `1` before it gets converted into `"1"` in
 `combined_logical`.
 
+只有一个。没有对过去数据类型的记忆，而且类型强制转换发生在向量第一次被求值时。因此，`num_logical` 中的 `TRUE` 会在被转换为 `combined_logical` 中的 `"1"` 之前先被转换为 `1`
 
 :::::::::::::::::::::::::
 
@@ -728,6 +1018,7 @@ gets converted into a `1` before it gets converted into `"1"` in
 <br>
 
 ### **Coercion**
+### **强制转型**
 
 You've probably noticed that objects of different types get converted into a
 single, shared type within a vector. In R, we call converting objects from one
@@ -735,9 +1026,13 @@ class into another class *coercion*. These conversions happen according to a
 hierarchy, whereby some types get preferentially coerced into other types. This
 hierarchy is: logical \< integer \< numeric \< complex \< character \< list.
 
+你可能注意到不同类型的物体会被转化为向量内的单一共享类型。在 R 中，我们称从 一种数据类型转化为另一种数据类型称为*强制转型*。这些转换是根据层级原则，即某些类型被优先转化为其他类型。这样层级结构为：logical<integer<numeric<complex<character<list。
+
 You can also *coerce* a vector to be a specific data type with `as.character()`,
 `as.logical()`, `as.numeric()`, etc. For example, to coerce a number to a
 character:
+
+你也可以使用 `as.character()`、`as.logical()`、`as.numeric()` 等函数将向量*强制转型*为特定的数据类型。例如，要将数字强制转换为字符类型：
 
 ```{r, purl=FALSE}
 x <- as.character(200)
@@ -746,11 +1041,15 @@ x <- as.character(200)
 We can test this in a few ways: if we print `x` to the console, we see quotation
 marks around it, letting us know it is a character:
 
+我们可以通过几种方式来测试这一点：如果我们将 `x` 打印到控制台，我们会看到它周围有引号，这让我们知道它是一个字符：
+
 ```{r, purl=FALSE}
 x
 ```
 
 We can also call `class()`
+
+我们调用`class()`
 
 ```{r, purl=FALSE}
 class(x)
@@ -759,18 +1058,23 @@ class(x)
 And if we try to add a number to `x`, we will get an error message `non-numeric argument to binary operator`\--in other words, x is `non-numeric` and cannot be
 added to a number.
 
+如果我们尝试将一个数字加到 `x` 上，我们将收到错误信息 `non-numeric argument to binary operator`——换句话说，x 是 `非数值型`，不能与数字相加。
+
 ```{r, purl=FALSE, eval=FALSE}
 x + 5
 ```
 
 
 ## Subsetting vectors
+## 向量子集
 
 If we want to subset (or extract) one or several values from a vector, we must
 provide one or several indices in square brackets. For this example, we will use
 the `state` data, which is built into R and includes data related to the 50
 states of the U.S.A. Type `?state` to see the included datasets. `state.name` is
 a built in vector in R of all U.S. states:
+
+如果我们想从向量中子集（或提取）一个或多个值，我们必须在方括号中提供一个或多个索引。在这个例子中，我们将使用内置于 R 的 `state` 数据，它包含与美国 50 个州相关的数据。输入 `?state` 可以查看包含的数据集。`state.name` 是 R 中所有美国州的内置向量：
 
 ```{r, results="show", purl=FALSE}
 state.name
@@ -779,11 +1083,15 @@ state.name[1]
 
 You can use the `:` colon to create a vector of consecutive numbers.
 
+你可以使用 `:` 冒号来创建一个连续数字的向量。
+
 ```{r, results="show", purl=FALSE}
 state.name[1:5] 
 ```
 
 If the numbers are not consecutive, you must use the `c()` function:
+
+如果数字不是连续的，你必须使用 `c()` 函数：
 
 ```{r, results="show", purl=FALSE}
 state.name[c(1, 10, 20)]
@@ -791,6 +1099,8 @@ state.name[c(1, 10, 20)]
 
 We can also repeat the indices to create an object with more elements than the
 original one:
+
+我们也可以重复索引来创建一个比原始对象元素更多的对象：
 
 ```{r, results="show", purl=FALSE}
 state.name[c(1, 2, 3, 2, 1, 3)]
@@ -801,12 +1111,17 @@ start counting at 1, because that's what human beings typically do. Languages in
 the C family (including C++, Java, Perl, and Python) count from 0 because that's
 simpler for computers to do.
 
+R 的索引从 1 开始。像 Fortran、MATLAB、Julia 和 R 这样的编程语言从 1 开始计数，因为这是人类通常的做法。C 系列的语言（包括 C、Java、Perl 和 Python）从 0 开始计数，因为这对计算机来说更简单。
+
 <br>
 
 ### **Conditional subsetting**
+### **条件子集**
 
 Another common way of subsetting is by using a logical vector. `TRUE` will
 select the element with the same index, while `FALSE` will not:
+
+另一种常见的子集化方法是使用逻辑向量。`TRUE` 将选择具有相同索引的元素，而 `FALSE` 则不会：
 
 ```{r, results="show", purl=FALSE}
 five_states <- state.name[1:5]
@@ -818,6 +1133,8 @@ other functions or logical tests. `state.area` is a vector of state areas in
 square miles. We can use the `<` operator to return a logical vector with TRUE
 for the indices that meet the condition:
 
+通常，这些逻辑向量不是手动输入的，而是其他函数或逻辑测试的输出。`state.area` 是一个表示州面积（平方英里）的向量。我们可以使用 `<` 运算符返回一个逻辑向量，对于满足条件的索引，其值为 TRUE：
+
 ```{r, results="show", purl=FALSE}
 state.area < 10000
 state.area[state.area < 10000]
@@ -828,8 +1145,12 @@ represents those states with areas less than 10,000 square miles. The second
 expression subsets `state.name` to include only those names where the value is
 `TRUE`.
 
+第一个表达式为我们提供了一个长度为50的逻辑向量，其中 `TRUE` 表示面积小于10,000平方英里的州。第二个表达式对 `state.name` 进行子集化，只包含值为 `TRUE` 的名称。
+
 You can also specify character values. `state.region` gives the region that each
 state belongs to:
+
+你也可以指定字符值。`state.region` 给出每个州所属的区域：
 
 ```{r, results="show", purl=FALSE}
 state.region == "Northeast"
@@ -839,9 +1160,13 @@ state.name[state.region == "Northeast"]
 Again, a `TRUE/FALSE` index of all 50 states where the region is the Northeast,
 followed by a subset of `state.name` to return only those `TRUE` values.
 
+同样，创建一个表示所有50个州是否位于东北地区的 `TRUE/FALSE` 索引，然后对 `state.name` 进行子集操作，仅返回那些 `TRUE` 值。
+
 Sometimes you need to do multiple logical tests (think Boolean logic). You can
 combine multiple tests using `|` (at least one of the conditions is true, OR) or
 `&` (both conditions are true, AND). Use `help(Logic)` to read the help file.
+
+有时你需要进行多个逻辑测试（考虑布尔逻辑）。你可以使用 `|`（至少有一个条件为真，或 OR）或 `&`（两个条件都为真，且 AND）来组合多个测试。使用 `help(Logic)` 来阅读帮助文件。
 
 ```{r logical, comment=NA, results="asis", echo=F, eval=FALSE}
 multiple <- data.frame("operator" = c("&", "|", "!", "any", "all")
@@ -864,10 +1189,14 @@ is not in the Northeast, but it has fewer than 10,000 square miles. The second
 result includes only states that are in the Northeast and have fewer than 10,000
 sq. mi.
 
+第一个结果包括面积少于10,000平方英里的州以及所有东北部的州。纽约州、宾夕法尼亚州、特拉华州和缅因州的面积超过10,000平方英里，但它们位于美国东北部。夏威夷不在东北部，但其面积少于10,000平方英里。第二个结果仅包括同时位于东北部且面积少于10,000平方英里的州。
+
 R contains a number of operators you can use to compare values. Use
 `help(Comparison)` to read the R help file. Note that **two equal signs** (`==`)
 are used for evaluating equality (because one equals sign (`=`) is used for
 assigning variables).
+
+R 包含许多可用于比较数值的运算符。使用 `help(Comparison)` 可查阅 R 帮助文件。请注意，**两个等号**（`==`）用于判断相等（因为一个等号（`=`）用于赋值变量）。
 
 ```{r logical1, comment=NA, results="asis", echo=F, eval=FALSE}
 operators <- tibble("operator" = c("<", ">", "==", "<=", ">=", "!=", "%in%", "is.na", "!is.na"),
@@ -882,6 +1211,8 @@ A common task is to search for certain strings in a vector.  One could use the
 become tedious. The function `%in%` allows you to test if any of the elements of
 a search vector are found:
 
+一个常见的任务是在向量中搜索特定的字符串。可以使用“或”运算符 `|` 来测试与多个值的相等性，但这很快就会变得繁琐。函数 `%in%` 允许你测试搜索向量中的任何元素是否被找到：
+
 ```{r, results="show", purl=FALSE}
 west_coast <- c("California", "Oregon", "Washington")
 state.name[state.name == "California" | state.name == "Oregon" | state.name == "Washington"]
@@ -891,16 +1222,21 @@ state.name[state.name %in% west_coast]
 
 
 ## Missing data
+## 缺失数据
 
 As R was designed to analyze datasets, it includes the concept of missing data
 (which is uncommon in other programming languages). Missing data are represented
 in vectors as `NA`. R functions have special actions when they encounter `NA.`
+
+由于 R 是为分析数据集而设计的，因此它包含了缺失数据的概念（这在其他编程语言中并不常见）。缺失数据在向量中表示为 `NA`。当 R 函数遇到 `NA` 时，会有特殊的处理方式。
 
 When doing operations on numbers, most functions will return `NA` if the data
 you are working with include missing values. This feature makes it harder to
 overlook the cases where you are dealing with missing data. As we saw above, you
 can add the argument `na.rm=TRUE` to calculate the result while ignoring the
 missing values.
+
+在对数字进行操作时，如果你处理的数据包含缺失值，大多数函数将返回 `NA`。该特性使得忽视处理缺失数据的情况变得更困难。如上所示，你可以添加参数 `na.rm=TRUE` 来在忽略缺失值的情况下计算结果。
 
 ```{r, purl=FALSE}
 rooms <- c(2, 1, 1, NA, 4)
@@ -914,25 +1250,34 @@ If your data include missing values, you may want to become familiar with the
 functions `is.na()`, `na.omit()`, and `complete.cases()`. See below for
 examples.
 
+如果你的数据包含缺失值，你可能需要熟悉函数 `is.na()`、`na.omit()` 和 `complete.cases()`。请参阅下面的示例。
+
 ```{r, purl=FALSE}
 ## Use any() to check if any values are missing
+## 使用 any() 检查是否有缺失值
 any(is.na(rooms))
 
 ## Use table() to tell you how many are missing vs. not missing
+## 使用 table() 告诉你有多少缺失与非缺失
 table(is.na(rooms))
 
 ## Identify those elements that are not missing values.
+## 确认不是缺失值的元素。
 complete.cases(rooms)
 
 ## Identify those elements that are missing values.
+## 识别是缺失值的元素。
 is.na(rooms)
 
 ## Extract those elements that are not missing values.
+## 提取那些不缺失值的元素。
 rooms[complete.cases(rooms)]
 ```
 
 You can also use `!is.na(rooms)`, which is exactly the same as
 `complete.cases(rooms)`. The exclamation mark indicates logical negation.
+
+你还可以使用 `!is.na(rooms)`，这与 `complete.cases(rooms)` 完全相同。感叹号表示逻辑否定。
 
 ```{r, purl=FALSE}
 !c(TRUE, FALSE)
@@ -942,23 +1287,33 @@ How you deal with missing data in your analysis is a decision you will have to
 make--do you remove it entirely? Do you replace it with zeros? That will depend
 on your own methodological questions.
 
+在分析中如何处理缺失数据是你必须做出的决定——你是完全删除它，还是用零来替代？这将取决于你自身的方法学问题。
+
 :::::::::::::::::::::::::::::::::::::::  challenge
 
 ## Exercise
+## 练习
 
 1. Using this vector of rooms, create a new vector with the NAs removed.
-  
+
+1. 使用这个rooms向量，创建一个删除了缺失值的新向量。
+
   ```r
   rooms <- c(1, 2, 1, 1, NA, 3, 1, 3, 2, 1, 1, 8, 3, 1, NA, 1)
   ```
 
 2. Use the function `median()` to calculate the median of the `rooms` vector.
 
+2. 使用函数 `median()` 来计算 `rooms` 向量的中位数。
+
 3. Use R to figure out how many households in the room variable have more than 2 rooms.
+
+3. 使用 R 计算 room 变量中有超过 2 个房间的家庭数。
 
 :::::::::::::::  solution
 
 ## Solution
+## 解决
 
 ```{r, answer=TRUE}
 rooms <- c(1, 2, 1, 1, NA, 3, 1, 3, 2, 1, 1, 8, 3, 1, NA, 1)
@@ -979,6 +1334,7 @@ length(rooms_above_2)
 Now that we have learned how to write scripts, and the basics of R's data
 structures, we are ready to start working with the library catalog dataset and learn about data frames.
 
+现在我们已经学会了如何编写脚本，以及 R 数据结构的基本知识，我们已经准备好开始使用图书馆目录数据集，并学习数据框架。
 
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
@@ -990,6 +1346,14 @@ structures, we are ready to start working with the library catalog dataset and l
 - Define the following terms as they relate to R: object, vector, assign, call, function.
 - Create or add new objects to a vector using the c() function. Subset vectors using `[]`.
 - Deal with missing data in vectors using the is.na(), na.omit(), and complete.cases() functions.
+
+- 使用赋值运算符 `<-` 给对象分配值。使用 `rm()` 函数删除现有对象。
+- 在 R 脚本中使用 `#` 运算符添加注释。
+- 定义并使用 R 函数及其参数。
+- 使用 `?`、`??` 和 `help()` 函数获取帮助。
+- 定义以下与 R 相关的术语：对象、向量、赋值、调用、函数。
+- 使用 c() 函数创建或向向量添加新对象。使用 `[]` 对向量进行子集操作。
+- 使用 is.na()、na.omit() 和 complete.cases() 函数处理向量中的缺失数据。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
